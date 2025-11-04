@@ -1,0 +1,188 @@
+/* Основний контейнер */
+.chat-container {
+  display: flex;
+  min-height: 85vh;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: "Inter", sans-serif;
+  color: #000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* ==== Сайдбар ==== */
+.sidebar {
+  min-width: 250px;
+  background: #f5f5f5;
+  border-right: 1px solid #ddd;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Заголовок */
+.sidebar h2 {
+  color: #e60000;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+/* === Список кімнат === */
+.room-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.room-list li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: #fff;
+  color: #000;
+  font-weight: 500;
+  border: 1px solid #eee;
+}
+
+.room-list li:hover {
+  background-color: #ff3b3b;
+  color: #fff;
+  transform: translateX(3px);
+}
+
+.room-list li.active {
+  background: #e60000;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* === Поля введення та кнопки === */
+input,
+textarea {
+  background: #fff;
+  color: #000;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px 10px;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #e60000;
+  outline: none;
+  box-shadow: 0 0 5px #ff3b3b33;
+}
+
+input::placeholder {
+  color: #666;
+}
+
+button {
+  background: #ff3b3b;
+  border: none;
+  color: #fff;
+  padding: 10px;
+  border-radius: 6px;
+  width: 100%;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background: #cc0000;
+  transform: translateY(-2px);
+}
+
+/* === Основна зона чату === */
+.chat-area {
+  flex-grow: 1;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+/* === Повідомлення === */
+.messages {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+  scroll-behavior: smooth;
+}
+
+.message {
+  background: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  border-left: 3px solid #ff3b3b;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.message.self {
+  background: #f0f0f0;
+  border-left-color: #00b86b;
+}
+
+.message strong {
+  color: #e60000;
+  font-weight: 600;
+}
+
+/* === Поле для введення повідомлення === */
+.message-input {
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #000;
+  border-radius: 8px;
+  min-height: 60px;
+  padding: 10px;
+  resize: none;
+  transition: all 0.3s ease;
+}
+
+.message-input:focus {
+  border-color: #ff3b3b;
+  box-shadow: 0 0 8px #ff3b3b33;
+}
+
+/* === Прокрутка === */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff3b3b;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+/* === Адаптивність === */
+@media (max-width: 768px) {
+  .chat-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    min-width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+}
